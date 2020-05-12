@@ -1,0 +1,6 @@
+1. [Introduction](https://github.com/projectoriented/genome-analysis/wiki#introduction)
+2. [Data, data management, and softwares](https://github.com/projectoriented/genome-analysis/wiki#data-data-management-and-softwares)
+3. [Methods](https://github.com/projectoriented/genome-analysis/wiki#methods)
+4. [Results](https://github.com/projectoriented/genome-analysis/wiki#results)
+5. [Limitations](https://github.com/projectoriented/genome-analysis/wiki#limitations)
+6. [Discussion](https://github.com/projectoriented/genome-analysis/wiki#discussion)
