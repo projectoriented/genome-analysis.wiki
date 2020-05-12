@@ -45,12 +45,9 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 
 ## Methods
 
-**Quality Check**
+**Quality Check.** I used [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to assess the quality of my PacBio + Illumina reads. After running the program on them, it seems they satisfy the metrics as reliable data to use.
 
-I used [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to assess the quality of my PacBio + Illumina reads. After running the program on them, it seems they satisfy the metrics as reliable data to use.
-
-**Genome Assembly**
-The genome of Durio z. is a whopping size of [715.23 Mb](https://www.ncbi.nlm.nih.gov/genome/?term=txid66656[orgn]) and would take too long to analyze in its entirety. Thus, I have taken [scaffold 10](https://www.ncbi.nlm.nih.gov/Traces/wgs/NSDW01?display=contigs) and its respective transcriptome.
+**Genome Assembly.** The genome of Durio z. is a whopping size of [715.23 Mb](https://www.ncbi.nlm.nih.gov/genome/?term=txid66656[orgn]) and would take too long to analyze in its entirety. Thus, I have taken [scaffold 10](https://www.ncbi.nlm.nih.gov/Traces/wgs/NSDW01?display=contigs) as a starting point for my analysis. This scaffold has 24,162,007 bases.
 1. Assemble PacBio reads with [Canu](https://canu.readthedocs.io/en/latest/quick-start.html). Canu performs the correction and trimming step in addition to the assembly. The options used can be seen in the pacbio-canu.sh bash script.
 2. Correct step 1 with Illumina reads using [Pilon](https://github.com/broadinstitute/pilon/wiki). The preprocessing steps to this entails using [bwa mem](http://bio-bwa.sourceforge.net/bwa.shtml) to align both the Canu produced assembly and paired Illumina reads. After the bwa step, which produced a SAM (sequence alignment map) file, I used [samtools](http://www.htslib.org/doc/samtools.html) to generate a binary version of the alignment map. The options used can be seen in the illumina-bwa.sh bash script.
 
