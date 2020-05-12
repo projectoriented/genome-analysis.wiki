@@ -1,6 +1,14 @@
 # Genome Analysis, VT2020
 Genome Analysis, VT2020 project course at Uppsala University. Bioinformatics, MSc. The aims of this course is to utilize available bioinformatic tools and cloud resources to answer a scientific question that will require computationally heavy analyses. This project will be based on a [paper](https://www.nature.com/articles/ng.3972) about the draft genome of the tropical fruit durian (*Durio zibethinus*).
 
+Table of Contents
+1. [Introduction](https://github.com/projectoriented/genome-analysis/wiki#introduction)
+2. [Data, data management, and softwares](https://github.com/projectoriented/genome-analysis/wiki#data-data-management-and-softwares)
+3. [Methods](https://github.com/projectoriented/genome-analysis/wiki#methods)
+4. [Results](https://github.com/projectoriented/genome-analysis/wiki#results)
+5. [Limitations](https://github.com/projectoriented/genome-analysis/wiki#limitations)
+6. [Discussion](https://github.com/projectoriented/genome-analysis/wiki#discussion)
+
 ## Introduction
 *Durio zibethinus*, other known as Durian, is a fruit indigenous to South East Asia and bears a dense nutrient profile of impressive vitamins and mineral contents, amongst other consitutients. This species, amongst other 30 subsumed species of the genus, is the most commonly appearing and consumed in SEA. It has a very distinct aroma and some might even describe it to be a combination of rotten onions and turpentine garnished with a gym sock. Separately, it is a lipid-rich fruit which describes its creamy texture and ability to taste like ice cream once stored in the freezer for an adequate time. The anatomy of a Durian interestingly resembles the spikey-ness of a hedgehog and the flesh of the fruit resembling a washboard stomach at its prime. Durian is most pungent when it has ripen and its at this point the shell becomes less rigid so it can be easier to be broken and consumed.
 
