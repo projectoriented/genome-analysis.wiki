@@ -11,11 +11,7 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 ## Data, data management, and softwares
 
 ### Estimate space required + how data will be organized
-*Durio z.* has a total genome length of 715.23 megabases. The PacBio and Illumina SRA records are 27.4Gb and 83.3Gb respectively. I suspect I will have to delete files after each step up until completing assembly; e.g. delete after aligning, and assembly. I will make sure I will have a clear + coherent directory tree and naming scheme for all steps and files.
-
-| Type of Data | Source | Details |
-| --- | --- | --- |
-| Annotation for *Durio Zibethinus* | NCBI Genome | [GCF_002303985.1](https://www.ncbi.nlm.nih.gov/assembly/GCF_002303985.1/) |
+*Durio z.* has a total genome length of 715.23 megabases. The PacBio and Illumina SRA records are 27.4Gb and 83.3Gb respectively. I suspect I will have to delete files after each step up until completing assembly; e.g. delete after aligning, and assembly. I will make sure I will have a clear + coherent directory tree and naming scheme for all steps and files. The genome information can be found [here](https://www.ncbi.nlm.nih.gov/genome/?term=Durio+zibethinus) and the RefSeq ftp page can be found using through the accession number ([GCF_002303985.1](https://www.ncbi.nlm.nih.gov/assembly/GCF_002303985.1/)).
 
 <details>
   <summary>Transcriptomic data</summary>
@@ -33,15 +29,22 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 </details>
 
 
-| Software | Analysis |
-| --- | --- |
-| Canu | Long-read assembly |
-| Pilon | Improve draft assembly |
-| Trinity | RNA-seq assembly |
-| Maker2 | Annotation |
-| BWA, STAR, Samtools | Aligner |
-| HTseq, Deseq2 | Differential Analysis |
+<details>
+  <summary>Softwares Used</summary>
+  
+  | Software | Analysis |
+  | --- | --- |
+  | Canu | Long-read assembly |
+  | Pilon | Improve draft assembly by using short-reads (Illumina) |
+  | Trinity | Transcriptome assembly |
+  | QUAST | Assembly Evaluation |
+  | Maker2 | Annotation |
+  | BWA, STAR, Samtools | Aligners/Mappers |
+  | HTseq | Read counting |
+  | Deseq2 | Differential Analysis |
+  | IGV | Genome visualizer |
 
+</details>
 
 ## Methods
 
@@ -51,11 +54,10 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 1. Assemble PacBio reads with [Canu](https://canu.readthedocs.io/en/latest/quick-start.html). Canu performs the correction and trimming step in addition to the assembly. The options used can be seen in the pacbio-canu.sh bash script.
 2. Correct step 1 with Illumina reads using [Pilon](https://github.com/broadinstitute/pilon/wiki). The preprocessing steps to this entails using [bwa mem](http://bio-bwa.sourceforge.net/bwa.shtml) to align both the Canu produced assembly and paired Illumina reads. After the bwa step, which produced a SAM (sequence alignment map) file, I used [samtools](http://www.htslib.org/doc/samtools.html) to generate a binary version of the alignment map. The options used can be seen in the illumina-bwa.sh bash script.
 
-**Transcriptome Assembly**
+**Transcriptome Assembly.**
 
 
-**Assembly Evaluation**
-I used QUAST to evaluate the corrected genome assembly produced by Pilon and the results show.
+**Assembly Evaluation.** I used QUAST to evaluate the corrected genome assembly produced by Pilon and the results show.
 
 **Annotation**
 
