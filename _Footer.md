@@ -1,1 +1,1 @@
-###[ 👆🏼](https://github.com/projectoriented/genome-analysis/wiki#genome-analysis-vt2020)
+<p align=center><a href="https://github.com/projectoriented/genome-analysis/wiki#genome-analysis-vt2020">👆🏼</a></p>
