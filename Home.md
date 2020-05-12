@@ -13,6 +13,10 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 ### Estimate space required + how data will be organized
 *Durio z.* has a total genome length of 715.23 megabases. The PacBio and Illumina SRA records are 27.4Gb and 83.3Gb respectively. I suspect I will have to delete files after each step up until completing assembly; e.g. delete after aligning, and assembly. I will make sure I will have a clear + coherent directory tree and naming scheme for all steps and files.
 
+| Type of Data | Source | Details |
+| --- | --- | --- |
+| Annotation for *Durio Zibethinus* | NCBI Genome | [GCF_002303985.1](https://www.ncbi.nlm.nih.gov/assembly/GCF_002303985.1/) |
+
 <details>
   <summary>Transcriptomic data</summary>
   
@@ -28,9 +32,6 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
   | *Durio z.* Monthong | SRR6156069 | aril 1|
 </details>
 
-| Type of Data | Source | Details |
-| --- | --- | --- |
-| Annotation for *Durio Zibethinus* | NCBI Genome | [GCF_002303985.1](https://www.ncbi.nlm.nih.gov/assembly/GCF_002303985.1/) |
 
 | Software | Analysis |
 | --- | --- |
@@ -40,7 +41,6 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 | Maker2 | Annotation |
 | BWA, STAR, Samtools | Aligner |
 | HTseq, Deseq2 | Differential Analysis |
-
 
 
 ## Methods
