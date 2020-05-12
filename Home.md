@@ -46,8 +46,8 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 ## Methods
 
 **Quality Check**
-PacBio
-Illumina
+
+I used [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to assess the quality of my PacBio + Illumina reads. After running the program on them, it seems they satisfy the metrics as reliable data to use.
 
 **Genome Assembly**
 The genome of Durio z. is a whopping size of [715.23 Mb](https://www.ncbi.nlm.nih.gov/genome/?term=txid66656[orgn]) and would take too long to analyze in its entirety. Thus, I have taken [scaffold 10](https://www.ncbi.nlm.nih.gov/Traces/wgs/NSDW01?display=contigs) and its respective transcriptome.
