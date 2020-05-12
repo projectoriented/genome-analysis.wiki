@@ -48,7 +48,7 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 
 ## Methods
 
-**Quality Check.** I used [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to assess the quality of my PacBio + Illumina reads. After running the program on them, it seems they satisfy the metrics as reliable data to use.
+**Quality Check.** I used [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to assess the quality of my PacBio + Illumina reads. After running the program on them, it seems they satisfy the metrics as reliable data to use for further analysis. Yay!
 
 **Genome Assembly.** The genome of Durio z. is a whopping size of [715.23 Mb](https://www.ncbi.nlm.nih.gov/genome/?term=txid66656[orgn]) and would take too long to analyze in its entirety. Thus, I have taken [scaffold 10](https://www.ncbi.nlm.nih.gov/Traces/wgs/NSDW01?display=contigs) as a starting point for my analysis. This scaffold has 24,162,007 bases.
 1. Assemble PacBio reads with [Canu](https://canu.readthedocs.io/en/latest/quick-start.html). Canu performs the correction and trimming step in addition to the assembly. The options used can be seen in the pacbio-canu.sh bash script.
@@ -57,7 +57,7 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 **Transcriptome Assembly.**
 
 
-**Assembly Evaluation.** I used QUAST to evaluate the corrected genome assembly produced by Pilon and the results show.
+**Assembly Evaluation.** I used QUAST to evaluate the corrected genome assembly produced by Pilon and the results show that the GC content is a bit higher than in the reference but it is not alarming. There are two peaks in the reference where my assembly shows just one but their standard deviation is the same.
 
 **Annotation**
 
