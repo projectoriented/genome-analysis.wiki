@@ -1,5 +1,3 @@
-## Time Plan
-
 #### Week 14, March 30 - April 3
 - [x] Familiarize with UPPMAX interface and tools.
 - [x] Draft a near-complete project plan
