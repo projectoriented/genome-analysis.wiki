@@ -54,6 +54,8 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 1. Assemble PacBio reads with [Canu](https://canu.readthedocs.io/en/latest/quick-start.html). Canu performs the correction and trimming step in addition to the assembly. The options used can be seen in the pacbio-canu.sh bash script.
 2. Correct step 1 with Illumina reads using [Pilon](https://github.com/broadinstitute/pilon/wiki). The preprocessing steps to this entails using [bwa mem](http://bio-bwa.sourceforge.net/bwa.shtml) to align both the Canu produced assembly and paired Illumina reads. After the bwa step, which produced a SAM (sequence alignment map) file, I used [samtools](http://www.htslib.org/doc/samtools.html) to generate a binary version of the alignment map. The options used can be seen in the illumina-bwa.sh bash script.
 
+**Assembly Evaluation.** I used QUAST to evaluate the corrected genome assembly produced by Pilon and the results show that the GC content is a bit higher than in the reference but it is not alarming. There are two peaks in the reference where my assembly shows just one but their standard deviation is the same.
+
 **Transcriptome Assembly.** As the above data shows, I have a total of 8 RNA-seq FASTQ files that correspond to my scaffold 10. Unfortunately, I only had 32GB of storage to work with and therefore couldn't possibly perform de novo assembly to output one concatenated assembly file. I took the following steps to assemble each 8 of them:
 1. I indexed the Pilon assembly using [STAR](https://github.com/alexdobin/STAR) and the parameters could be found in rna-index-star.sh bash script.
 ```--runThreadN 8 \
@@ -70,10 +72,7 @@ EDIT: I have manually concatenated all Trinity output files using this one-liner
 ls | grep -Eo '\bSRR[0-9]{7}' | uniq | while read line; do cat $line*.fasta | sed -E "s/ len/_$line len/" ; done > Concat-Trinity-GG.fasta
 ```
 
-
-**Assembly Evaluation.** I used QUAST to evaluate the corrected genome assembly produced by Pilon and the results show that the GC content is a bit higher than in the reference but it is not alarming. There are two peaks in the reference where my assembly shows just one but their standard deviation is the same.
-
-**Annotation**
+**Annotation.** I used [Maker2](http://weatherby.genetics.utah.edu/MAKER/wiki/index.php/MAKER_Tutorial_for_WGS_Assembly_and_Annotation_Winter_School_2018) to perform de novo transcriptome assembly.
 
 **Differential Expression**
 
