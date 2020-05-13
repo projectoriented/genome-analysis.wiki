@@ -22,5 +22,5 @@
 - [ ] Extra analyses: assembly with different parameters, assembly evaluation with more than one method, and deeper analysis of differential exp. analyses (e.g. different comparisons).
 
 #### Week 20, May 18 - May 25
-- [ ] Wrap up the README
+- [ ] Wrap up the Wiki page
 - [ ] Prepare 10 min. presentation slides and for 5 min. discussion.
