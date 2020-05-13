@@ -24,66 +24,24 @@
 ├── 02_genome_assembly
 │   ├── canu_assembly
 │   │   ├── durioz.contigs.fasta
-│   │   ├── durioz.contigs.fasta.amb
-│   │   ├── durioz.contigs.fasta.ann
-│   │   ├── durioz.contigs.fasta.bwt
-│   │   ├── durioz.contigs.fasta.pac
-│   │   ├── durioz.contigs.fasta.sa
-│   │   ├── durioz.contigs.layout.readToTig
-│   │   ├── durioz.contigs.layout.tigInfo
-│   │   ├── durioz.report
-│   │   ├── durioz.unassembled.fasta
-│   │   ├── durioz.unitigs.bed
-│   │   ├── durioz.unitigs.fasta
-│   │   ├── durioz.unitigs.gfa
-│   │   ├── durioz.unitigs.layout.readToTig
-│   │   └── durioz.unitigs.layout.tigInfo
+│   │   └── durioz.report
 │   ├── pilon_assembly
 │   │   ├── durioz.pilon.changes
 │   │   └── durioz.pilon.fasta
 │   ├── quast_evaluation
 │   ├── rna_star
-│   │   ├── chrLength.txt
-│   │   ├── chrNameLength.txt
-│   │   ├── chrName.txt
-│   │   ├── chrStart.txt
 │   │   ├── Genome
-│   │   ├── genomeParameters.txt
-│   │   ├── SA
 │   │   ├── SAindex
 │   │   ├── SRR6040092-star.Aligned.sortedByCoord.out.bam
-│   │   ├── SRR6040092-star.SJ.out.tab
 │   │   ├── SRR6040093-star.Aligned.sortedByCoord.out.bam
-│   │   ├── SRR6040093-star.SJ.out.tab
 │   │   ├── SRR6040094-star.Aligned.sortedByCoord.out.bam
-│   │   ├── SRR6040094-star.SJ.out.tab
 │   │   ├── SRR6040096-star.Aligned.sortedByCoord.out.bam
-│   │   ├── SRR6040096-star.SJ.out.tab
 │   │   ├── SRR6040097-star.Aligned.sortedByCoord.out.bam
-│   │   ├── SRR6040097-star.SJ.out.tab
 │   │   ├── SRR6156066-star.Aligned.sortedByCoord.out.bam
-│   │   ├── SRR6156066-star.SJ.out.tab
 │   │   ├── SRR6156067-star.Aligned.sortedByCoord.out.bam
-│   │   ├── SRR6156067-star.SJ.out.tab
-│   │   ├── SRR6156069-star.Aligned.sortedByCoord.out.bam
-│   │   └── SRR6156069-star.SJ.out.tab
+│   │   └── SRR6156069-star.Aligned.sortedByCoord.out.bam
 │   └── rna_trinity
-│       ├── SRR6040092-Trinity-GG.fasta
-│       ├── SRR6040092-Trinity-GG.fasta.gene_trans_map
-│       ├── SRR6040093-Trinity-GG.fasta
-│       ├── SRR6040093-Trinity-GG.fasta.gene_trans_map
-│       ├── SRR6040094-Trinity-GG.fasta
-│       ├── SRR6040094-Trinity-GG.fasta.gene_trans_map
-│       ├── SRR6040096-Trinity-GG.fasta
-│       ├── SRR6040096-Trinity-GG.fasta.gene_trans_map
-│       ├── SRR6040097-Trinity-GG.fasta
-│       ├── SRR6040097-Trinity-GG.fasta.gene_trans_map
-│       ├── SRR6156066-Trinity-GG.fasta
-│       ├── SRR6156066-Trinity-GG.fasta.gene_trans_map
-│       ├── SRR6156067-Trinity-GG.fasta
-│       ├── SRR6156067-Trinity-GG.fasta.gene_trans_map
-│       ├── SRR6156069-Trinity-GG.fasta
-│       └── SRR6156069-Trinity-GG.fasta.gene_trans_map
+│       └── Concat-Trinity-GG.fasta
 ├── 03_annotations
 │   ├── maker_bopts.ctl
 │   ├── maker_evm.ctl
