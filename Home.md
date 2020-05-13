@@ -65,6 +65,11 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 2. From the indexed genome, I traversed through the 8 FASTQ files with STAR to produce respective BAM files.
 3. Taking each BAM file, I used [Trinity's](https://github.com/trinityrnaseq/trinityrnaseq/wiki) guided genome option to perform de novo rna-seq assembly. This produced 8 assembly files in FASTA format.
 
+EDIT: I have manually concatenated all Trinity output files using this one-liner:
+```
+ls | grep -Eo '\bSRR[0-9]{7}' | uniq | while read line; do cat $line*.fasta | sed -E "s/ len/_$line len/" ; done > Concat-Trinity-GG.fasta
+```
+
 
 **Assembly Evaluation.** I used QUAST to evaluate the corrected genome assembly produced by Pilon and the results show that the GC content is a bit higher than in the reference but it is not alarming. There are two peaks in the reference where my assembly shows just one but their standard deviation is the same.
 
