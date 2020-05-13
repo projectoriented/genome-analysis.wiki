@@ -22,12 +22,9 @@
 - **Can you see any other letter apart from AGTC in your assembly?** If so, what are those? N, which are gaps caused by repeats.
 
 ### Assembly evaluation
-- **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)**
-- **How does your assembly compare with the reference assembly? What can have caused the differences?**
-- **Why do you think your assembly is better/worse than the public one?**
-- **When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.**
-  - **Is this expected**
-  - **Does that mean your assembly is bad? Why?**
+- **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)** N50 is a metric used to describe the "completeness" of an assembly, if N50 would be the minimum contig length to cover 50% of the genome, N90 would cover 90%. The number you get from this metric is the contig's length where it is x percent of the total length. The metric tells me how complete my assembly is by showing me the length of the contig where it covers 50% of assembly length. I think the best metric to summarize the quality of an assembly is using the N50 metric.
+- **How does your assembly compare with the reference assembly? What can have caused the differences?** The N50 of my Pilon assembly is 88kbp and the LG50 is 9. I guess it's not so bad but I wouldn't say perfect or better. I think this would be a matter of tuning the parameters.
+- **Why do you think your assembly is better/worse than the public one?** 
 
 ### Annotation
 - **What types of features are detected by the software? Which ones are more reliable a priori?**
