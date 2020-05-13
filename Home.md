@@ -54,7 +54,16 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 1. Assemble PacBio reads with [Canu](https://canu.readthedocs.io/en/latest/quick-start.html). Canu performs the correction and trimming step in addition to the assembly. The options used can be seen in the pacbio-canu.sh bash script.
 2. Correct step 1 with Illumina reads using [Pilon](https://github.com/broadinstitute/pilon/wiki). The preprocessing steps to this entails using [bwa mem](http://bio-bwa.sourceforge.net/bwa.shtml) to align both the Canu produced assembly and paired Illumina reads. After the bwa step, which produced a SAM (sequence alignment map) file, I used [samtools](http://www.htslib.org/doc/samtools.html) to generate a binary version of the alignment map. The options used can be seen in the illumina-bwa.sh bash script.
 
-**Transcriptome Assembly.**
+**Transcriptome Assembly.** As the above data shows, I have a total of 8 RNA-seq FASTQ files that correspond to my scaffold 10. I took the following steps to assemble them:
+1. I indexed the Pilon assembly using [STAR](https://github.com/alexdobin/STAR) and the parameters could be found in rna-index-star.sh
+```--runThreadN 8 \
+    --runMode genomeGenerate \
+    --genomeDir $dir/rna_star \
+    --genomeSAindexNbases 12 \
+    --genomeFastaFiles $dir/pilon_assembly/*.fasta 
+```
+2. From the indexed genome, I traversed through the 8 FASTQ files with STAR to produce a BAM file.
+3. Taking each BAM file, 
 
 
 **Assembly Evaluation.** I used QUAST to evaluate the corrected genome assembly produced by Pilon and the results show that the GC content is a bit higher than in the reference but it is not alarming. There are two peaks in the reference where my assembly shows just one but their standard deviation is the same.
