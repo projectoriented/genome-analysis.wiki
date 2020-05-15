@@ -32,17 +32,17 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 <details>
   <summary>Softwares Used</summary>
   
-  | Software | Analysis |
-  | --- | --- |
-  | Canu | Long-read assembly |
-  | Pilon | Improve draft assembly by using short-reads (Illumina) |
-  | Trinity | Transcriptome assembly |
-  | QUAST | Assembly Evaluation |
-  | Maker2 | Annotation |
-  | BWA, STAR, Samtools | Aligners/Mappers |
-  | HTseq | Read counting |
-  | Deseq2 | Differential Analysis |
-  | IGV | Genome visualizer |
+  | Software | Analysis | Version | Run time with 4 cores |
+  | --- | --- | --- |
+  | Canu | Long-read assembly | v2.0 | ~10 hours |
+  | Pilon | Improve draft assembly by using short-reads (Illumina) | v1.22 | ~45 mins |
+  | Trinity | Transcriptome assembly | v2.9.1 | ~5h 30 mins |
+  | QUAST | Assembly Evaluation | v4.5.4 | ~30 mins |
+  | Maker2 | Annotation | v3.01.1-beta | ~24hrs |
+  | BWA, STAR, Samtools | Aligners/Mappers | v0.7.17, v2.7.2b,v1.10 | ~2h |
+  | HTseq | Read counting | --- |
+  | Deseq2 | Differential Analysis | --- |
+  | IGV | Genome visualizer | --- |
 
 </details>
 
