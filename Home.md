@@ -140,6 +140,4 @@ PASS	Adapter Content
 
 </details>
 
-## Limitations
-**Disk space and memory.** I was allocated 32GB of disk space and 
 ## Discussion
