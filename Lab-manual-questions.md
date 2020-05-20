@@ -34,5 +34,35 @@
 - **How can you evaluate the quality of the obtained functional annotation?**
 - **How comparable are the results obtained from two different structural annotation softwares?**
 
+### Mapping
+- **What percentage of your reads map back to your contigs? Why do you think that
+is?**
+- **What potential issues can cause mRNA reads not to map properly to genes in the
+chromosome? Do you expect this to differ between prokaryotic and eukaryotic
+projects?**
+- **What percentage of reads map to genes?**
+- **How many reads do not map to genes? What does that mean? How does that
+relate to the type of sequencing data you are mapping?**
+- **What do you interpret from your read coverage differences?**
 
+### Post-mapping analyses
+- **What is the structure of a SAM file, and how does it relate to a BAM file?**
+- **What is the structure of vcf and bcf files?**
+- **How many SNPs and INDELs do you get?**
+- **How is the quality of those variants?**
+- **What is the difference between the variant quality, the mapping quality and the fastq quality?**
+- **How are these variantes distributed along the genome?**
 
+### Read counting
+- **What is the distribution of the counts per gene? Are most genes expressed? How
+many counts would indicate that a gene is expressed?**
+- **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
+
+### Expression analysis
+- **If your expression results differ from those in the published article, why could it be?**
+- **How do the different samples and replicates cluster together?**
+- **What effect and implications has the p-value selection in the expression results?**
+- **What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?**
+- **Do you need a normalization step? What would you normalize against? Does
+DESeq do it?**
+- **What would you do to increase the statistical power of your expression analysis?**
