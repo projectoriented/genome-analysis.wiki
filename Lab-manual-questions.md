@@ -24,45 +24,67 @@
 ### Assembly evaluation
 - **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)** N50 is a metric used to describe the "completeness" of an assembly, if N50 would be the minimum contig length to cover 50% of the genome, N90 would cover 90%. The number you get from this metric is the contig's length where it is x percent of the total length. The metric tells me how complete my assembly is by showing me the length of the contig where it covers 50% of assembly length. I think the best metric to summarize the quality of an assembly is using the N50 metric.
 - **How does your assembly compare with the reference assembly? What can have caused the differences?** The N50 of my Pilon assembly is 88kbp and the LG50 is 9. I guess it's not so bad but I wouldn't say perfect or better. I think this would be a matter of tuning the parameters.
-- **Why do you think your assembly is better/worse than the public one?** 
+- **Why do you think your assembly is better/worse than the public one?** I think my assembly is worst because I'm comparing my first de novo assembly to their updated de novo assembly based off of new information from their annotations.
 
 ### Annotation
-- **What types of features are detected by the software? Which ones are more reliable a priori?**
-- **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
-- **Why is it more difficult to do the functional annotation in eukaryotic genomes?**
-- **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
-- **How can you evaluate the quality of the obtained functional annotation?**
-- **How comparable are the results obtained from two different structural annotation softwares?**
+- **What types of features are detected by the software? Which ones are more reliable a priori?** Exons, UTRs, CDS, genes, and _ab initio_ gene model predictors. The exons, CDS, and genes are more reliable.
+- **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?** 
+- **Why is it more difficult to do the functional annotation in eukaryotic genomes?** It's more difficult because the genomes are large and often contain a lot of repeats that make it difficult for annotation.
+- **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?** I have not detected any hypothetical proteins.
+- **How can you evaluate the quality of the obtained functional annotation?** I could query them on BLAST and hope to find the respective functionality on UniProt or other like reputable databases.
 
 ### Mapping
-- **What percentage of your reads map back to your contigs? Why do you think that
-is?**
-- **What potential issues can cause mRNA reads not to map properly to genes in the
-chromosome? Do you expect this to differ between prokaryotic and eukaryotic
-projects?**
-- **What percentage of reads map to genes?**
-- **How many reads do not map to genes? What does that mean? How does that
-relate to the type of sequencing data you are mapping?**
-- **What do you interpret from your read coverage differences?**
+- **What percentage of your reads map back to your contigs? Why do you think that is?** As you can see when expanded, it's a high percentage and it could be a number of factors that contribute to that. I started my assembly with PacBio reads that were then corrected with Illumina reads which would greatly increase the subsequent assembly, so these numbers make sense. 
+   <details>
+    <summary>Percentage of reads mapped to 8 RNA-seqs</summary>
+
+    | Log | Uniquely mapped reads % |
+    | --- | --- |
+    | SRR6040092-star.Log.final.out|	93.83% |
+    | SRR6040093-star.Log.final.out|	93.79% |
+    | SRR6040094-star.Log.final.out|	97.08% |
+    | SRR6040096-star.Log.final.out|	95.46% |
+    | SRR6040097-star.Log.final.out|	85.04% |
+    | SRR6156066-star.Log.final.out|	83.91% |
+    | SRR6156067-star.Log.final.out|	82.26% |
+    | SRR6156069-star.Log.final.out|	83.53% |
+
+   </details> 
+
+- **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** A potential issue with mRNA reads is that it'll contain a different order of exons than in the gene and thus, there will be different ORFs in the gene that might cause confusion when mapping properly to the genes in the chromosome. I expect this would be more of a problem in eukaryotes than prokaryotes as the former has introns and alternative splicing whereas in the latter it's far more rare. 
+- **What percentage of reads map to genes?** 
+- **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?**
+- **What do you interpret from your read coverage differences?** 
+
+   <details>
+    <summary>Coverage average</summary>
+
+    |sra	|replicate| coverage average |
+    | --- | --- | --- |
+    |SRR6040092	|Durio z. Musang King| 9.88141 |
+    |SRR6040093	|Durio z. Musang King| 8.73045 |
+    |SRR6040094	|Durio z. Musang King| 8.73045 |
+    |SRR6040096	|Durio z. Musang King| 12.4633 |
+    |SRR6040097	|Durio z. Musang King|10.2843 |
+    |SRR6156066	|Durio z. Monthong| 14.4737 |
+    |SRR6156067	|Durio z. Monthong| 11.8579 |
+    |SRR6156069	|Durio z. Monthong|14.3267 |
+   </details> 
+
+- **Do you see big differences between replicates?**
 
 ### Post-mapping analyses
-- **What is the structure of a SAM file, and how does it relate to a BAM file?**
-- **What is the structure of vcf and bcf files?**
-- **How many SNPs and INDELs do you get?**
-- **How is the quality of those variants?**
-- **What is the difference between the variant quality, the mapping quality and the fastq quality?**
-- **How are these variantes distributed along the genome?**
+- **What is the structure of a SAM file, and how does it relate to a BAM file?** The SAM file consists of a header and an alignment section where each header begins with an '@' symbol. A BAM file is the compressed binary version of it.
 
 ### Read counting
-- **What is the distribution of the counts per gene? Are most genes expressed? How
-many counts would indicate that a gene is expressed?**
-- **In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?**
+- **What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?** It seems most genes are not expressed. The number of counts to be considered expressed is relative to the tissue.
+
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/raw-counts.png|alt=raw-counts]]
 
 ### Expression analysis
 - **If your expression results differ from those in the published article, why could it be?**
 - **How do the different samples and replicates cluster together?**
 - **What effect and implications has the p-value selection in the expression results?**
 - **What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?**
-- **Do you need a normalization step? What would you normalize against? Does
-DESeq do it?**
+- **Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 - **What would you do to increase the statistical power of your expression analysis?**
