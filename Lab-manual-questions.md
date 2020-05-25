@@ -82,9 +82,10 @@
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/raw-counts.png|alt=raw-counts]]
 
 ### Expression analysis
-- **If your expression results differ from those in the published article, why could it be?**
-- **How do the different samples and replicates cluster together?**
-- **What effect and implications has the p-value selection in the expression results?**
-- **What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?**
-- **Do you need a normalization step? What would you normalize against? Does DESeq do it?**
-- **What would you do to increase the statistical power of your expression analysis?**
+- **If your expression results differ from those in the published article, why could it be?** If it differed from those in the published article, I would assume my raw RNA-seq data was erroneous/tainted or I used wrong parameters during assembly.
+- **How do the different samples and replicates cluster together?** All the non-fruits cluster together: leaf, root, and stem. Separately, the fruit bodies (aril) cluster together with the exception of with one being an outlier, **aril 2 of Durio z. Monthong**. I suppose this could be either a tainted protocol or poor assembly because of very similar sequences to other arils. 
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/cluster-pca.png|alt=pca-plot]]
+- **What effect and implications has the p-value selection in the expression results?** The p-value helps me evaluate whether my expression results are more than what I expect by chance.
+- **What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?** The q-value is an adjusted p-value, taking in account the false discovery rate (FDR). Applying a FDR becomes necessary when we're measuring thousands of variables (e.g. gene expression levels) from a small sample set (e.g. a couple of individuals). A p-value of 0.05 implies that we are willing to accept that 5% of all tests will be false positives. An FDR-adjusted p-value (aka a q-value) of 0.05 implies that we are willing to accept that 5% of the tests found to be statistically significant (e.g. by p-value) will be false positives. As such, I would use the q-value to determine statistically significant results.
+- **Do you need a normalization step? What would you normalize against? Does DESeq do it?** I don't need to perform a normalization step because DESeq2 does it so their models could hold against the count input data. 
+- **What would you do to increase the statistical power of your expression analysis?** Increase the number of replicates.
