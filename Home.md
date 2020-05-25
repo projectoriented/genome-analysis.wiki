@@ -34,14 +34,15 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
   
   | Software | Analysis | Version | Run time with 4 cores |
   | --- | --- | --- | --- |
-  | Canu | Long-read assembly | v2.0 | ~10 hours |
+  | Canu | Long-read assembly | v2.0 | ~10h |
   | Pilon | Improve draft assembly by using short-reads (Illumina) | v1.22 | ~45 mins |
   | Trinity | Transcriptome assembly | v2.9.1 | ~5h 30 mins |
   | QUAST | Assembly Evaluation | v4.5.4 | ~30 mins |
-  | Maker2 | Annotation | v3.01.1-beta | ~24hrs |
+  | MUMmer | Assembly Evaluation | v4.0.0beta2 | ~2h |
+  | Maker2 | Annotation | v3.01.1-beta | ~24h |
   | BWA, STAR, Samtools | Aligners/Mappers | v0.7.17, v2.7.2b, v1.10 | ~2h |
-  | HTseq | Read counting | --- | --- |
-  | Deseq2 | Differential Analysis | --- | --- |
+  | HTseq | Read counting | v0.9.1 | ~1h |
+  | Deseq2 | Differential Analysis | v1.28.1 | --- |
   | IGV | Genome visualizer | --- | --- |
 
 </details>
@@ -55,6 +56,8 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 2. Correct step 1 with Illumina reads using [Pilon](https://github.com/broadinstitute/pilon/wiki). The preprocessing steps to this entails using [bwa mem](http://bio-bwa.sourceforge.net/bwa.shtml) to align both the Canu produced assembly and paired Illumina reads. After the bwa step, which produced a SAM (sequence alignment map) file, I used [samtools](http://www.htslib.org/doc/samtools.html) to generate a binary version of the alignment map. The options used can be seen in the illumina-bwa.sh bash script.
 
 **Assembly Evaluation.** I used QUAST to evaluate the corrected genome assembly produced by Pilon and used scaffold's 10 assembly as reference. The results show that the GC content is a bit higher than in the reference but it is not alarming (Table 2). There are two peaks in the reference where my assembly shows just one but their standard deviation is the same.
+
+For an extra layer of evaluation, I used [MUMMER](http://mummer.sourceforge.net/manual/) to generate additional plots that may help me better understand the genome assemblies. The gap of about 4 Mbp in both Figures 1a and 1b tells me that there were probably some highly repetitive regions that the threw the assembler off and misplaced them which consequently produced a large gap between contigs. 
 
 **Transcriptome Assembly.** As the above data shows, I have a total of 8 RNA-seq FASTQ files that correspond to my scaffold 10. Unfortunately, I only had 32GB of storage to work with and therefore couldn't possibly perform de novo assembly to output one concatenated assembly file. I took the following steps to assemble each 8 of them:
 1. I indexed the Pilon assembly using [STAR](https://github.com/alexdobin/STAR) and the parameters could be found in rna-index-star.sh bash script.
@@ -72,10 +75,11 @@ EDIT: I have manually concatenated all Trinity output files using this one-liner
 ls | grep -Eo '\bSRR[0-9]{7}' | uniq | while read line; do cat $line*.fasta | sed -E "s/ len/_$line len/" ; done > Concat-Trinity-GG.fasta
 ```
 
-**Annotation.** I used [Maker2](http://weatherby.genetics.utah.edu/MAKER/wiki/index.php/MAKER_Tutorial_for_WGS_Assembly_and_Annotation_Winter_School_2018) to perform de novo transcriptome assembly.
+**Annotation.** I used [Maker2](http://weatherby.genetics.utah.edu/MAKER/wiki/index.php/MAKER_Tutorial_for_WGS_Assembly_and_Annotation_Winter_School_2018) to perform de novo transcriptome assembly. In the second round of Maker2, I used the .gff output of the first run, a fasta file of 126 proteins from UniProt as protein homology evidence, and a trained SNAP HMM file. The files can be found [here](https://github.com/projectoriented/genome-analysis/tree/master/analyses/03_annotations).
 
-**Differential Expression**
+**Differential Expression** Upon completion of the annotation step, I called two of Maker's script to convert the output files into a GFF file and a protein fasta file; e.g. `gff3_merge -d durioz.pilon_master_datastore_index.log` and `fasta_merge -d durioz.pilon_master_datastore_index.log`. I used the former file as input and BAM files from my STAR output for `htseq-count` found in the package [HTSeq](https://htseq.readthedocs.io/en/release_0.11.1/count.html). This counts how many reads map to each feature when given a file with aligned sequencing reads and a list of genomic features. I wrote a small script to convert the output into a table that could be readable by [DESeq2](http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html), an R package. DESeq has a function that parses output from HTSeq but as I'm unfamiliar with it, I decided to make a table where the rows are features and the columns are replicates/samples and each element is a count produced by HTSeq. 
 
+I ran several analyses in DESeq in addition to the differential expression analysis and produced multiple plots that could be found [here](https://github.com/projectoriented/genome-analysis/tree/master/analyses/03_annotations/deseq2). 
 ## Results
 
 <details>
@@ -140,4 +144,37 @@ PASS	Adapter Content
 
 </details>
 
+<details>
+  <summary>Figures</summary> 
+
+Figure 1a. Canu assembly with mummerplot. The y-axis are the features aligned to the position in the reference genome assembly (scaffold 10).  
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/02_genome_assembly/mummer-evaluation/nucmer-canu_assembly.png|alt=canu-evaluation]]
+
+Figure 1b. Pilon assembly with mummerplot. The y-axis are the features aligned to the position in the reference genome assembly (scaffold 10).
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/02_genome_assembly/mummer-evaluation/nucmer-pilon_assembly.png|alt=pilon-evaluation]]
+
+Figure 2. MA-plot produced by DESeq2. It shows the log2 fold changes attributable to a given variable over the mean of normalized counts for all the samples in the DESeqDataSet.
+
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/ma-plot.png|alt=ma-plot]]
+
+Figure 3. 
+
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/counts-hexplot.png|alt=hex-sd]]
+
+Figure 4. 
+
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/counts-heatmap.png|alt=counts-heatmap]]
+
+Figure 5. 
+
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/cluster-pca.png|alt=cluster-pca]]
+
+Figure 6. 
+
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/raw-counts.png|alt=raw-counts]]
+
+
+</details>
+
 ## Discussion
+All in all, 
