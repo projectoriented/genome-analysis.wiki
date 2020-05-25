@@ -158,23 +158,18 @@ Figure 2. MA-plot produced by DESeq2. It shows the log2 fold changes attributabl
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/ma-plot.png|alt=ma-plot]]
 
 Figure 3. 
-
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/counts-hexplot.png|alt=hex-sd]]
 
 Figure 4. 
-
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/counts-heatmap.png|alt=counts-heatmap]]
 
 Figure 5. 
-
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/cluster-pca.png|alt=cluster-pca]]
 
 Figure 6. 
-
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/raw-counts.png|alt=raw-counts]]
 
 
 </details>
 
 ## Discussion
-All in all, 
