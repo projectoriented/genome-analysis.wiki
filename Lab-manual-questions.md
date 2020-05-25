@@ -19,7 +19,7 @@
 - **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?** A k-mer is a contiguous subsequence of length k. It depends on the kind of organism (i.e.; length of genome) but a good start would be 21, 33, and 55 (default for SPADES). Small k-mers are not ideal for repeats in the genome and big k-mers could result in a poorly overlapped graph.
 - **Some assemblers can include a read-correction step before doing the assembly. What is this step doing?** It removes k-mers that occurs just a few times (< 2x) and untrimmed adapter sequences.
 - **How different do different assemblers perform for the same data?** Not so different.
-- **Can you see any other letter apart from AGTC in your assembly?** If so, what are those? N, which are gaps caused by repeats.
+- **Can you see any other letter apart from AGTC in your assembly?** If so, what are those? N, which are gaps caused by the presence of repeats.
 
 ### Assembly evaluation
 - **What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)** N50 is a metric used to describe the "completeness" of an assembly, if N50 would be the minimum contig length to cover 50% of the genome, N90 would cover 90%. The number you get from this metric is the contig's length where it is x percent of the total length. The metric tells me how complete my assembly is by showing me the length of the contig where it covers 50% of assembly length. I think the best metric to summarize the quality of an assembly is using the N50 metric.
@@ -28,7 +28,7 @@
 
 ### Annotation
 - **What types of features are detected by the software? Which ones are more reliable a priori?** Exons, UTRs, CDS, genes, and _ab initio_ gene model predictors. The exons, CDS, and genes are more reliable.
-- **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?** 
+- **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?** I couldn't locate this information from the author's paper.
 - **Why is it more difficult to do the functional annotation in eukaryotic genomes?** It's more difficult because the genomes are large and often contain a lot of repeats that make it difficult for annotation.
 - **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?** I have not detected any hypothetical proteins.
 - **How can you evaluate the quality of the obtained functional annotation?** I could query them on BLAST and hope to find the respective functionality on UniProt or other like reputable databases.
@@ -53,7 +53,22 @@
 
 - **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** A potential issue with mRNA reads is that it'll contain a different order of exons than in the gene and thus, there will be different ORFs in the gene that might cause confusion when mapping properly to the genes in the chromosome. I expect this would be more of a problem in eukaryotes than prokaryotes as the former has introns and alternative splicing whereas in the latter it's far more rare. 
 - **What percentage of reads map to genes?** 
-- **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?**
+
+   <details>
+    <summary>Percentage mapped to genes</summary>
+
+    |sra| percentage |
+    | --- | --- |
+    |SRR6040092| 1.02539|
+    |SRR6040093| 1.05445|
+    |SRR6040094| 1.02541|
+    |SRR6040096| 1.03986|
+    |SRR6040097| 1.13126|
+    |SRR6156066| 1.2126|
+    |SRR6156067| 1.15623|
+    |SRR6156069| 1.2045|
+   </details> 
+- **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?** A lot of reads did not map to genes according to my table above. I guess this is because I used a total of 126 Durio z. proteins from UniProt as the protein database for my Maker annotation.
 - **What do you interpret from your read coverage differences?** 
 
    <details>
@@ -71,7 +86,7 @@
     |SRR6156069	|Durio z. Monthong|14.3267 |
    </details> 
 
-- **Do you see big differences between replicates?**
+- **Do you see big differences between replicates?** No.
 
 ### Post-mapping analyses
 - **What is the structure of a SAM file, and how does it relate to a BAM file?** The SAM file consists of a header and an alignment section where each header begins with an '@' symbol. A BAM file is the compressed binary version of it.
