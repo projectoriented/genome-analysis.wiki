@@ -52,21 +52,26 @@
    </details> 
 
 - **What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?** A potential issue with mRNA reads is that it'll contain a different order of exons than in the gene and thus, there will be different ORFs in the gene that might cause confusion when mapping properly to the genes in the chromosome. I expect this would be more of a problem in eukaryotes than prokaryotes as the former has introns and alternative splicing whereas in the latter it's far more rare. 
-- **What percentage of reads map to genes?** 
+- **What percentage of reads map to genes?** I summed each feature of my HTSeq count file in per sample and divided it by the number of input reads from their respective STAR output log file. 
+   ```
+   f1=( $(ls -d analyses/03_annotations/counts-htseq/SRR*.txt) )
+   f2=( $(ls -d analyses/02_genome_assembly/rna_star_run_2/*.final*) )
 
+   for (( i=0; i<${#f1[@]}; i++ )); do n=$( grep 'Number of input reads' ${f2[i]} | cut -f2); cat ${f1[i]} | cut -f2 | awk -v a="$n" '{sum+=$1} END {print sum/a}' ; done
+   ```
    <details>
     <summary>Percentage mapped to genes</summary>
 
-    |sra| percentage |
-    | --- | --- |
-    |SRR6040092| 1.02539|
-    |SRR6040093| 1.05445|
-    |SRR6040094| 1.02541|
-    |SRR6040096| 1.03986|
-    |SRR6040097| 1.13126|
-    |SRR6156066| 1.2126|
-    |SRR6156067| 1.15623|
-    |SRR6156069| 1.2045|
+    |sra| replicate | percentage |
+    | --- | --- | --- |
+    |SRR6040092| Durio z. Musang King: leaf| 1.02539|
+    |SRR6040093| Durio z. Musang King: root| 1.05445|
+    |SRR6040094| Durio z. Musang King: aril 2|1.02541|
+    |SRR6040096| Durio z. Musang King: stem|1.03986|
+    |SRR6040097| Durio z. Musang King: aril 3|1.13126|
+    |SRR6156066| Durio z. Monthong: aril 2|1.2126|
+    |SRR6156067| Durio z. Monthong: aril 3|1.15623|
+    |SRR6156069| Durio z. Monthong: aril 1|1.2045|
    </details> 
 - **How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?** A lot of reads did not map to genes according to my table above. I guess this is because I used a total of 126 Durio z. proteins from UniProt as the protein database for my Maker annotation.
 - **What do you interpret from your read coverage differences?** 
@@ -76,14 +81,14 @@
 
     |sra	|replicate| coverage average |
     | --- | --- | --- |
-    |SRR6040092	|Durio z. Musang King| 9.88141 |
-    |SRR6040093	|Durio z. Musang King| 8.73045 |
-    |SRR6040094	|Durio z. Musang King| 8.73045 |
-    |SRR6040096	|Durio z. Musang King| 12.4633 |
-    |SRR6040097	|Durio z. Musang King|10.2843 |
-    |SRR6156066	|Durio z. Monthong| 14.4737 |
-    |SRR6156067	|Durio z. Monthong| 11.8579 |
-    |SRR6156069	|Durio z. Monthong|14.3267 |
+    |SRR6040092	|Durio z. Musang King: leaf| 9.88141 |
+    |SRR6040093	|Durio z. Musang King: root| 8.73045 |
+    |SRR6040094	|Durio z. Musang King: aril 2| 8.73045 |
+    |SRR6040096	|Durio z. Musang King: stem| 12.4633 |
+    |SRR6040097	|Durio z. Musang King: aril 3|10.2843 |
+    |SRR6156066	|Durio z. Monthong: aril 2| 14.4737 |
+    |SRR6156067	|Durio z. Monthong: aril 3| 11.8579 |
+    |SRR6156069	|Durio z. Monthong: aril 1|14.3267 |
    </details> 
 
 - **Do you see big differences between replicates?** No.
