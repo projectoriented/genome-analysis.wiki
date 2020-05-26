@@ -170,6 +170,9 @@ Figure 5. A pca-plot that clusters the count matrix.
 Figure 6. A scatterplot of raw counts across the 8 samples.
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/raw-counts.png|alt=raw-counts]]
 
+
+Figure 7. Volcano plot of the significant features.
+[[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/volcano.png|alt=volcano]]
 </details>
 
 ## Discussion
