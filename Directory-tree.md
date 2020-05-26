@@ -47,6 +47,8 @@
 │   ├── maker_evm.ctl
 │   ├── maker_exe.ctl
 │   ├── maker_opts.ctl
+│   ├── counts-htseq
+│   ├── deseq2
 │   └── run-maker.sh
 ├── data
 │   ├── NSDW01000010.1.fasta
@@ -54,7 +56,10 @@
 │   │   ├── illumina_data -> /proj/g2020008/5_Tean_Teh_2017/illumina_data
 │   │   ├── pacbio_data -> /proj/g2020008/5_Tean_Teh_2017/pacbio_data
 │   │   └── transcriptome -> /proj/g2020008/5_Tean_Teh_2017/transcriptome
-│   └── uniprot-durio+zibethinus.fasta
+│   ├── uniprot-_durio+zibethinus_.fasta
+│   ├── uniprot-_durio+zibethinus_.fasta.phr
+│   ├── uniprot-_durio+zibethinus_.fasta.pin
+│   └── uniprot-_durio+zibethinus_.fasta.psq
 └── scripts
     ├── annot-htseq.sh
     ├── htseq2deseq.sh
