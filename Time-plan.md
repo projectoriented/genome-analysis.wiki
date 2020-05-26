@@ -12,15 +12,15 @@
 - [x] Use Maker2 and annotation genome + transcriptomic assembly. Compare it to see if need for correction with the existing annotation file for draft genome presented by paper.
 
 #### Week 18, April 27 - May 1
-- [ ] Use either HTseq or Deseq2 (R library) to perform differential analysis.
-- [ ] Perform comparative analysis on genes with homologous species that can give me some information on identifying functional information regarding the husk, locules, and seed. 
+- [x] Use either HTseq or Deseq2 (R library) to perform differential analysis.
+- [x] Perform comparative analysis on genes with homologous species that can give me some information on identifying functional information regarding the husk, locules, and seed. 
 
 #### Week 20, May 4 - May 8
 - UPPMAX was down, nothing done this week.
 
 #### Week 20, May 11 - May 15
-- [ ] Extra analyses: assembly with different parameters, assembly evaluation with more than one method, and deeper analysis of differential exp. analyses (e.g. different comparisons).
+- [x] Extra analyses: assembly with different parameters, assembly evaluation with more than one method, and deeper analysis of differential exp. analyses (e.g. different comparisons).
 
 #### Week 20, May 18 - May 25
-- [ ] Wrap up the Wiki page
-- [ ] Prepare 10 min. presentation slides and for 5 min. discussion.
+- [x] Wrap up the Wiki page
+- [x] Prepare 10 min. presentation slides and for 5 min. discussion.
