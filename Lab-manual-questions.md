@@ -10,10 +10,10 @@
 - **How is the quality of your data after trimming?** Improved and consistent.
 - **What do the leading, trailing, and sliding window options do?** If both leading and trailing falls below threshold, the bases are trimmed from the start and end of the read, respectively. The sliding window is a different approach in trimming, as the name suggests. It starts scanning at the 5’ end and clips the read once the average falls below the threshold.
 
-### Genome and Metagenome Assembly
+### Genome Assembly
 - **What information can you get from the plots and reports given by the assembler (if you get any)?** I didn’t get any.
-- **What intermediate steps generate informative output about the assembly?** You can use options/flags to generate informative information about the assembly.
-- **How many contigs do you expect? How many do you obtain?** I expect half or more of the assembly length, following the N50 metric. 
+- **What intermediate steps generate informative output about the assembly?** I'm not sure what this question means but in Canu, there are multiple steps performed before reaching assembly and those are trimming and correction. In each of those steps, a log file is generated and I can use those to assess whether I want to move onto the assembly step.
+- **How many contigs do you expect? How many do you obtain?** Following the N50 metric, I expect a small number of contigs because I have PacBio reads and will be correcting it with Illumina reads, thus I should have a quality assembly. I obtained 756 contigs for the pilon assembly.
 - **What is the difference between a ‘contig’ and ‘unitig’?** A contig is a stretch of contiguous reads (unitig reads). Whereas a unitig, is a contig seed or a fragment that makes up a contig; each fragment, unitig, is theoretically going to overlap with another read fragment.
 - **What is the difference between a ‘contig’ and a ‘scaffold’?** A scaffold is made up of the maximum set of contigs that are connected together by mate-links.
 - **What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small k-mer? And a big k-mer?** A k-mer is a contiguous subsequence of length k. It depends on the kind of organism (i.e.; length of genome) but a good start would be 21, 33, and 55 (default for SPADES). Small k-mers are not ideal for repeats in the genome and big k-mers could result in a poorly overlapped graph.
