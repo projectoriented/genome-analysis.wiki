@@ -56,10 +56,15 @@
 │   │   └── transcriptome -> /proj/g2020008/5_Tean_Teh_2017/transcriptome
 │   └── uniprot-durio+zibethinus.fasta
 └── scripts
-    ├── dna-assembly-eval.sh
+    ├── annot-htseq.sh
+    ├── htseq2deseq.sh
     ├── illumina-bwa.sh
+    ├── mum-eval.sh
     ├── pacbio-canu.sh
+    ├── quast-eval.sh
     ├── reads-qc.sh
+    ├── rerun-pilon.sh
+    ├── rna-assembly_2.sh
     ├── rna-assembly.sh
     └── rna-index-star.sh
 ```
