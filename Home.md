@@ -11,7 +11,7 @@ As durian becomes a more desirable fruit world-wide and its production is scaled
 ## Data, data management, and softwares
 
 ### Estimate space required + how data will be organized
-*Durio z.* has a total genome length of 715.23 megabases. The PacBio and Illumina SRA records are 27.4Gb and 83.3Gb respectively. I suspect I will have to delete files after each step up until completing assembly; e.g. delete after aligning, and assembly. I will make sure I will have a clear + coherent directory tree and naming scheme for all steps and files. The genome information can be found [here](https://www.ncbi.nlm.nih.gov/genome/?term=Durio+zibethinus) and the RefSeq ftp page can be found using through the accession number ([GCF_002303985.1](https://www.ncbi.nlm.nih.gov/assembly/GCF_002303985.1/)).
+*Durio z.* has a total genome length of 715.23 megabases. The PacBio and Illumina SRA records are 27.4Gb and 83.3Gb respectively. As I only have roughly ~9 weeks to complete this project, it would be too tasking to analyze the entire genome thus, I arbitrarily chose contig 10 of the scaffold to analyze. I suspect I will still have to delete files after each step up until completing the analysis; e.g. cleaning out unnecessary data after aligning, assembly, etc. I will make sure I will have a clear + coherent directory tree and naming scheme for all steps and files. The genome information can be found [here](https://www.ncbi.nlm.nih.gov/genome/?term=Durio+zibethinus) and the RefSeq ftp page can be found using through the accession number ([GCF_002303985.1](https://www.ncbi.nlm.nih.gov/assembly/GCF_002303985.1/)).
 
 <details>
   <summary>Transcriptomic data</summary>
@@ -79,7 +79,7 @@ ls | grep -Eo '\bSRR[0-9]{7}' | uniq | while read line; do cat $line*.fasta | se
 
 **Differential Expression** Upon completion of the annotation step, I called two of Maker's script to convert the output files into a GFF file and a protein fasta file; e.g. `gff3_merge -d durioz.pilon_master_datastore_index.log` and `fasta_merge -d durioz.pilon_master_datastore_index.log`. I used the former file as input and BAM files from my STAR output for `htseq-count` found in the package [HTSeq](https://htseq.readthedocs.io/en/release_0.11.1/count.html). This counts how many reads map to each feature when given a file with aligned sequencing reads and a list of genomic features. I wrote a small script to convert the output into a table that could be readable by [DESeq2](http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html), an R package. DESeq has a function that parses output from HTSeq but as I'm unfamiliar with it, I decided to make a table where the rows are features and the columns are replicates/samples and each element is a count produced by HTSeq. 
 
-I ran several analyses in DESeq in addition to the differential expression analysis and produced multiple plots that could be found [here](https://github.com/projectoriented/genome-analysis/tree/master/analyses/03_annotations/deseq2). 
+I ran several analyses in DESeq in addition to the differential expression analysis and produced multiple plots that could be found [here](https://github.com/projectoriented/genome-analysis/tree/master/analyses/03_annotations/deseq2) or below in Results from Figure 2 - 6.
 ## Results
 
 <details>
@@ -157,19 +157,26 @@ Figure 2. MA-plot produced by DESeq2. It shows the log2 fold changes attributabl
 
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/ma-plot.png|alt=ma-plot]]
 
-Figure 3. 
+
+Figure 3. Variance of transformed data across samples.
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/counts-hexplot.png|alt=hex-sd]]
 
-Figure 4. 
+Figure 4. A heatmap of the count matrix.
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/counts-heatmap.png|alt=counts-heatmap]]
 
-Figure 5. 
+Figure 5. A pca-plot that clusters the count matrix.
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/cluster-pca.png|alt=cluster-pca]]
 
-Figure 6. 
+Figure 6. A scatterplot of raw counts across the 8 samples.
 [[https://github.com/projectoriented/genome-analysis/blob/master/analyses/03_annotations/deseq2/raw-counts.png|alt=raw-counts]]
-
 
 </details>
 
 ## Discussion
+**Preface:** I began the project with the expectation that I would uncover functional genes relating to the production of non-fruit organs: husk, seed, and the rind. As this is my first "complete" genome analysis project, I didn't have the slightest clue how I'd get to my goal but hope for the best in following the provided student manual and referencing the paper's methods/results as an anchor to quality check my own work. This project is more about hindsight learning by trial and error than the actual purpose of my project. Lastly, I could not analyze the entire genome but only one contig of 24Mbp and so it would be incredibly hard for me to locate the non-fruit organs I set out to search for, thus further derailing me from the real goal of my project.
+
+**Assembly Evaluation.** On the bright side, I had a good basis for the project in terms of raw data. I had PacBio and Illumina reads for the genome and multiple replicates for the transcriptome reads- or at least Table 1a and b says so. I am a bit wary about the plot generated by mummer showing the near 4 Mpb gap in the genome assembly but this is also reflected in the table from QUAST as only ~85% of my assembly is aligned to the reference. I think this could be either a parameter in assembly problem or there appears to be an insertion/deletion in the reference. As this is the only data I had, I persisted and thought it wasn't that big of a deal. In hindsight, I should have made the parameters in the assembly run a bit more sensitive to gaps and repetitious regions. 
+
+**Differential Expression.** It seems I have low expression counts across the samples and this can be seen in Figure 6. I suspect this has something to do with using a small protein database of 126 sequences found in Durio z. that I obtained them from UniProt. I probably would have a wider and varied spectrum of genes mapped to the reads if I used used a database of proteomes found in homologous species, cacao and cotton, like the authors in the paper. Regardless, the results served some insight and not completely in vain because the replicates cluster together as they're supposed to in Figure 5 with the exception of aril 2 in Durio z. Monthong. When looking at Figure 3, the highest counts are within 0 standard deviations from one another and the small counts are highly deviated- as we expect. The highly expressed are the arils, as shown in Figure 4. The heatplot shows something very interesting, the arils in addition to non-fruit organs maintain a relatively high expression level and I suspect the genes in these replicates are co-dependent.
+
+Though, I was not able to find the functional genes relating to non-fruit organ production because I probably can't when working within a constrained part of the whole genome and that probably the non-fruit organs I'm interested aren't sequenced/included in the RNA-seq data. However, my results show that the assembly I was working with is quite reliable as expression counts in arils and non-fruit organs show similar expression patterns, respectively. If I had more time, I would definitely higher the sensitivity in the assembly part and revamp the annotation part.
